@@ -74,15 +74,46 @@ const projects = [
     github: "https://github.com/KasunUdayanga/doctorAppoimentSystem",
     color: "#0ea5e9",
   },
-    {
-    title: "Neon Sign Creator ",
+  {
+    title: "Neon Sign Creator",
     tag: "E-Commerce",
     emoji: "🛍️",
     description:
-      "Developed a specialized custom neon-sign e-commerce platform that allows customers to design neon sign concepts, select specifications, submit orders and manage purchases through an integrated web interface.The platform includes customer facing pages.",
+      "Developed a specialized custom neon-sign e-commerce platform that allows customers to design neon sign concepts, select specifications, submit orders and manage purchases through an integrated web interface. The platform includes customer facing pages.",
     tech: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/KasunUdayanga/neon-store/tree/master",
     color: "#0ea5e9",
+  },
+];
+
+const experiences = [
+  {
+    role: "IT Application Support Assistant",
+    company: "MCS Computer Systems",
+    period: "April 2026 – Present",
+    location: "Sri Lanka",
+    type: "Full-time",
+    color: "#0ea5e9",
+    emoji: "💼",
+    points: [
+      "Connected with the real-world banking system and worked with production MS SQL Server databases.",
+      "Configured network settings and supported application implementation across environments.",
+      "Performed QA testing in UAT environment with the Check Deposit System.",
+    ],
+  },
+  {
+    role: "Full-Stack Developer Intern",
+    company: "Infinity AI Pvt Ltd",
+    period: "April 2025 – Oct 2025",
+    location: "Sri Lanka",
+    type: "Internship",
+    color: "#2563eb",
+    emoji: "🚀",
+    points: [
+      "Contributed to the enterprise SaaS platform InfinityOS by developing REST APIs using Node.js and Express.js.",
+      "Managed MongoDB databases with Mongoose and supported React.js frontend development.",
+      "Worked with an Agile team and used GitHub for version control and code reviews.",
+    ],
   },
 ];
 
@@ -344,7 +375,7 @@ export default function App() {
                 />
                 <div className="hero-caption">
                   <h3>Kasun Udayanga</h3>
-                  <p>BICT (Hons)Graduate • Software Developer</p>
+                  <p>BICT (Hons) Graduate • Software Developer</p>
                 </div>
               </div>
               <div className="hero-minis">
@@ -387,7 +418,7 @@ export default function App() {
                   that <em>just work</em>
                 </h2>
                 <p className="sec-body">
-                  I’m a motivated BICT (Hons) graduate at the University of
+                  I'm a motivated BICT (Hons) graduate at the University of
                   Jaffna with a GPA of 3.21/4.0. My focus is full-stack
                   development, cloud computing, and building high-quality
                   RESTful APIs with responsive user interfaces. I also have
@@ -421,7 +452,7 @@ export default function App() {
                         className="bl-dot"
                         style={{ background: "#0d9488" }}
                       />
-                      Fullstack -first mindset with clean, documented APIs.
+                      Fullstack-first mindset with clean, documented APIs.
                     </li>
                     <li>
                       <span
@@ -585,15 +616,76 @@ export default function App() {
           </div>
         </section>
 
-        {/* ─── EXPERIENCE ─── */}
+        {/* ─── EXPERIENCE (TIMELINE) ─── */}
         <section id="experience" className="section section-alt">
           <div className="container">
             <div className="sec-head reveal">
               <span className="eyebrow">Experience</span>
-              <h2 className="sec-title">Certifications</h2>
+              <h2 className="sec-title">Where I've Worked</h2>
               <p className="sec-sub">
-                Internship experience and certifications that reflect continuous
-                learning.
+                Real-world roles where I've shipped production code, supported
+                enterprise systems, and grown as an engineer.
+              </p>
+            </div>
+
+            <div className="timeline">
+              {experiences.map((exp, i) => (
+                <div
+                  key={exp.role + exp.company}
+                  className="tl-item reveal"
+                  style={{
+                    "--tc": exp.color,
+                    animationDelay: `${i * 0.1}s`,
+                  }}
+                >
+                  {/* Left column — period */}
+                  <div className="tl-period">
+                    <span className="tl-date">{exp.period}</span>
+                    <span className="tl-type">{exp.type}</span>
+                  </div>
+
+                  {/* Center column — dot + line */}
+                  <div className="tl-axis">
+                    <span className="tl-dot">
+                      <span className="tl-dot-inner" />
+                    </span>
+                    <span className="tl-line" />
+                  </div>
+
+                  {/* Right column — content card */}
+                  <div className="tl-card">
+                    <div className="tl-card-top">
+                      <span className="tl-emoji">{exp.emoji}</span>
+                      <div>
+                        <h3 className="tl-role">{exp.role}</h3>
+                        <p className="tl-company">
+                          {exp.company} · {exp.location}
+                        </p>
+                      </div>
+                    </div>
+                    <ul className="tl-points">
+                      {exp.points.map((p) => (
+                        <li key={p}>
+                          <span className="tl-bullet" />
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── CERTIFICATIONS ─── */}
+        <section className="section">
+          <div className="container">
+            <div className="sec-head reveal">
+              <span className="eyebrow">Certifications</span>
+              <h2 className="sec-title">Credentials & Training</h2>
+              <p className="sec-sub">
+                Continuous learning through recognized professional programs.
               </p>
               <br />
               <a
@@ -607,30 +699,12 @@ export default function App() {
             </div>
 
             <div className="cert-grid">
-              <div className="cert-card reveal" style={{ "--cc": "#2563eb" }}>
-                <div className="cc-badge">
-                  <FaCertificate /> Internship
-                </div>
-                <h3>Full-Stack Developer Intern</h3>
-                <p className="cc-sub">
-                  Infinity AI Pvt Ltd • Apr 2025 – Oct 2025
-                </p>
-                <p className="cc-body">
-                  Contributed to InfinityOS SaaS, built RESTful APIs with
-                  Node.js and Express, integrated MongoDB/Mongoose, and
-                  delivered React UI features in an agile team.
-                </p>
-              </div>
-            </div>
-
-            <div className="cert-grid">
               {certifications.map((c, i) => (
                 <div
                   key={c.title}
                   className="cert-card reveal"
                   style={{ "--cc": c.color, animationDelay: `${i * 0.1}s` }}
                 >
-                  <span className="cc-emoji">{c.emoji}</span>
                   <div className="cc-badge">
                     <FaCertificate /> Certified
                   </div>
@@ -644,7 +718,7 @@ export default function App() {
         </section>
 
         {/* ─── RESEARCH ─── */}
-        <section id="research" className="section">
+        <section id="research" className="section section-alt">
           <div className="container">
             <div className="sec-head reveal">
               <span className="eyebrow">Research</span>
