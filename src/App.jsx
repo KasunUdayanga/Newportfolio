@@ -74,6 +74,16 @@ const projects = [
     github: "https://github.com/KasunUdayanga/doctorAppoimentSystem",
     color: "#0ea5e9",
   },
+    {
+    title: "Neon Sign Creator ",
+    tag: "E-Commerce",
+    emoji: "🛍️",
+    description:
+      "Developed a specialized custom neon-sign e-commerce platform that allows customers to design neon sign concepts, select specifications, submit orders and manage purchases through an integrated web interface.The platform includes customer facing pages.",
+    tech: ["React", "Node.js", "Express", "MongoDB"],
+    github: "https://github.com/KasunUdayanga/neon-store/tree/master",
+    color: "#0ea5e9",
+  },
 ];
 
 const certifications = [
