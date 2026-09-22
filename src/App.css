@@ -665,7 +665,7 @@ a {
 
 .h-title {
   font-family: "Clash Display", sans-serif;
-  font-size: clamp(3rem, 2rem + 4vw, 5rem);
+  font-size: clamp(3rem, 2rem + 4vw, 3.5rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.06;
@@ -705,9 +705,7 @@ a {
   left: 0;
   width: 100%;
   height: 3px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6'%3E%3Cpath d='M0 3 Q 12.5 0 25 3 Q 37.5 6 50 3 Q 62.5 0 75 3 Q 87.5 6 100 3' stroke='%23f97316' fill='none' stroke-width='2.5'/%3E%3C/svg%3E")
-    repeat-x center;
-  background-size: 40px 6px;
+
 }
 
 .h-body {
@@ -1815,4 +1813,22 @@ a {
 .whatsapp-float:hover {
   transform: scale(1.1);
   background-color: #128c7e;
+}
+.typing-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  animation: blink 0.7s infinite;
+  font-weight: 400;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
 }

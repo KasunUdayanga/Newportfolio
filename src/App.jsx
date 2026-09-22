@@ -156,6 +156,14 @@ const certifications = [
   },
 ];
 
+const roles = [
+  "Software Engineer",
+  "Backend Engineer",
+  "Frontend Engineer",
+  "Web Developer",
+  "System Administrator",
+];
+
 const skillGroups = [
   {
     title: "Languages",
@@ -290,7 +298,34 @@ export default function App() {
 
     window.location.href = mailto;
   };
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayedRole, setDisplayedRole] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
 
+  useEffect(() => {
+    const currentRole = roles[roleIndex];
+
+    const typingSpeed = isDeleting ? 60 : 100;
+
+    const timer = setTimeout(() => {
+      if (!isDeleting) {
+        setDisplayedRole(currentRole.substring(0, displayedRole.length + 1));
+
+        if (displayedRole === currentRole) {
+          setTimeout(() => setIsDeleting(true), 1500);
+        }
+      } else {
+        setDisplayedRole(currentRole.substring(0, displayedRole.length - 1));
+
+        if (displayedRole === "") {
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % roles.length);
+        }
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timer);
+  }, [displayedRole, isDeleting, roleIndex]);
   return (
     <div className="root">
       {/* ─── HEADER ─── */}
@@ -343,7 +378,8 @@ export default function App() {
                 Hi, I'm <span className="h-name">Kasun</span>
                 <br />
                 <span className="h-role">
-                  Software <span className="h-squiggle">Developer</span>
+                  <span className="h-squiggle">{displayedRole}</span>
+                  <span className="typing-cursor">|</span>
                 </span>
               </h1>
 
