@@ -17,7 +17,7 @@ import {
   FaUserCheck,
 } from "react-icons/fa";
 import { HiOutlineSparkles } from "react-icons/hi2";
-import heroImage from "./assets/a17cf244-2b80-4c92-8855-bba82662a8ae.jpg";
+import heroImage from "./assets/_RV06398.jpg";
 import "./App.css";
 
 const projects = [
