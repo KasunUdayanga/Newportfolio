@@ -1,0 +1,64 @@
+KASUN UDAYANGA
+Software Engineer
+
+Email: udayangakasun696@gmail.com
+Phone: +94 76 585 5386
+WhatsApp: https://wa.me/94765855386
+GitHub: https://github.com/KasunUdayanga
+Portfolio: https://kasunudayanga.dev/
+
+PROFILE
+BICT (Hons) graduate from the University of Jaffna with a Second Lower degree classification.
+Interested in software engineering, backend systems, databases, cloud technologies, and DevOps.
+
+PROFESSIONAL EXPERIENCE
+IT Application Support Assistant
+MCS Computer Systems
+April 2026 - Present
+- Application support and implementation
+- Production Microsoft SQL Server databases
+- Supporting banking applications and system environments
+- Network configuration and troubleshooting
+- QA testing in UAT environments
+- Working with Check Deposit Systems
+
+Full-Stack Developer Intern
+Infinity AI Pvt Ltd
+April 2025 - October 2025
+- MERN stack development
+- REST API development using Node.js and Express.js
+- MongoDB and Mongoose
+- React frontend development
+- User profile management
+- Admin analytics dashboard
+- Authentication and API optimization
+- GitHub collaboration and Agile development
+
+EDUCATION
+Bachelor of Information and Communication Technology (Honours)
+University of Jaffna
+Second Lower
+
+TECHNICAL SKILLS
+Frontend: HTML5, CSS3, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS
+Backend: Node.js, Express.js, Java, Spring Boot, Python, PHP, REST APIs
+Databases: MongoDB, MySQL, Microsoft SQL Server, Firebase
+Cloud and DevOps: Docker, Kubernetes, Microsoft Azure, Git, GitHub, CI/CD
+Other: Power BI, Microsoft Excel, VS Code, Postman
+
+SELECTED PROJECTS
+InternHub - https://github.com/KasunUdayanga/InternHub
+TechHaven - https://github.com/KasunUdayanga/techhaven
+GreenStore - https://github.com/KasunUdayanga/ecommerce-projectphp
+Sinhala Political Text NER - https://github.com/KasunUdayanga/NER-Sinhala-political-comment-identifier
+StudyChat
+Doctor Appointment System
+Neon Sign Creator - https://github.com/KasunUdayanga/neon-store/tree/master
+
+RESEARCH
+A Transformer-Based Study of Named Entity Recognition in Sinhala Political Text
+- Sinhala NLP
+- Named Entity Recognition
+- XLM-RoBERTa
+- Transformer-based models
+- Dataset annotation and preparation

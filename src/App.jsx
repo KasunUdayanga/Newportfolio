@@ -1,976 +1,620 @@
-import { useEffect, useState } from "react";
+import { createElement, useEffect, useState } from "react";
 import {
+  FaArrowRight,
+  FaAws,
+  FaChartBar,
+  FaDatabase,
+  FaDocker,
   FaGithub,
   FaLinkedin,
   FaEnvelope,
+  FaExternalLinkAlt,
+  FaJava,
+  FaNodeJs,
+  FaPython,
+  FaReact,
   FaPhoneAlt,
   FaWhatsapp,
-  FaExternalLinkAlt,
-  FaCode,
-  FaServer,
-  FaDatabase,
-  FaCertificate,
-  FaArrowRight,
-  FaShieldAlt,
-  FaCloud,
-  FaChartLine,
-  FaUserCheck,
 } from "react-icons/fa";
-import { HiOutlineSparkles } from "react-icons/hi2";
-import heroImage from "./assets/_RV06398.jpg";
+import {
+  SiTypescript,
+  SiJavascript,
+  SiPhp,
+  SiMongodb,
+  SiMysql,
+  SiFirebase,
+  SiSpringboot,
+  SiKubernetes,
+  SiPostman,
+  SiTailwindcss,
+  SiExpress,
+  SiNextdotjs,
+  SiGit,
+  SiHuggingface,
+} from "react-icons/si";
+import { FiMenu, FiX, FiDownload } from "react-icons/fi";
+import heroImage from "./assets/_RV06398 - Edited.jpg";
+import logoImage from "./assets/Black White Minimalist Elegant Monogram Initial Logo.svg";
 import "./App.css";
 
-const projects = [
-  {
-    title: "GreenStore",
-    tag: "Web Platform",
-    emoji: "🛍️",
-    description:
-      "E-commerce platform with product catalog, shopping cart, checkout system, and admin dashboard for inventory management.",
-    tech: ["PHP", "MySQL", "Tailwind CSS"],
-    github: "https://github.com/KasunUdayanga/ecommerce-projectphp",
-    live: "https://greenstrore.free.je/user-site/",
-    color: "#06b6d4",
-  },
-  {
-    title: "InternHub",
-    tag: "Web Platform",
-    emoji: "🧑‍💼",
-    description:
-      "Internship discovery platform with listings, application tracking, and modern dashboards.",
-    tech: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/KasunUdayanga/InternHub",
-    live: "https://intern-hub-client.vercel.app/",
-    color: "#22c55e",
-  },
-  {
-    title: "TechHaven",
-    tag: "Full Stack",
-    emoji: "🛍️",
-    description:
-      "MERN e-commerce platform with dynamic product catalog, secure authentication, and payment integration.",
-    tech: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/kasunudayanga/techhaven",
-    live: "https://techhaventcommerce.udayangakasun696.workers.dev/",
-    color: "#f59e0b",
-  },
-  {
-    title: "StudyChat",
-    tag: "Real-time",
-    emoji: "💬",
-    description:
-      "Mobile-first chat platform for students with topic-based rooms and real-time messaging.",
-    tech: ["React Native", "Expo", "Appwrite"],
-    github: "https://github.com/kasunudayanga/studychat",
-    color: "#2563eb",
-  },
-  {
-    title: "Doctor Appointment System",
-    tag: "HealthTech",
-    emoji: "🩺",
-    description:
-      "Appointment scheduling system with patient records, doctor availability, and admin controls.",
-    tech: ["PHP", "MySQL"],
-    github: "https://github.com/KasunUdayanga/doctorAppoimentSystem",
-    color: "#0ea5e9",
-  },
-  {
-    title: "Neon Sign Creator",
-    tag: "E-Commerce",
-    emoji: "🛍️",
-    description:
-      "Developed a specialized custom neon-sign e-commerce platform that allows customers to design neon sign concepts, select specifications, submit orders and manage purchases through an integrated web interface. The platform includes customer facing pages.",
-    tech: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/KasunUdayanga/neon-store/tree/master",
-    color: "#0ea5e9",
-  },
+const navItems = [
+  ["Home", "home"],
+  ["About", "about"],
+  ["Experience", "experience"],
+  ["Skills", "skills"],
+  ["Projects", "projects"],
+  ["Research", "research"],
+  ["Contact", "contact"],
+];
+
+const roles = [
+  "Software Engineer",
+  "Full-Stack Developer",
+  "Frontend Developer",
+  "Backend Developer",
+  "DevOps Engineer",
 ];
 
 const experiences = [
   {
     role: "IT Application Support Assistant",
     company: "MCS Computer Systems",
-    period: "April 2026 – Present",
-    location: "Sri Lanka",
-    type: "Full-time",
-    color: "#0ea5e9",
-    emoji: "💼",
+    period: "April 2026 - Present",
     points: [
-      "Connected with the real-world banking system and worked with production MS SQL Server databases.",
-      "Configured network settings and supported application implementation across environments.",
-      "Performed QA testing in UAT environment with the Check Deposit System.",
+      "Application support and implementation",
+      "Production Microsoft SQL Server databases",
+      "Supporting banking applications and system environments",
+      "Network configuration and troubleshooting",
+      "QA testing in UAT environments",
+      "Working with Check Deposit Systems",
     ],
   },
   {
     role: "Full-Stack Developer Intern",
     company: "Infinity AI Pvt Ltd",
-    period: "April 2025 – Oct 2025",
-    location: "Sri Lanka",
-    type: "Internship",
-    color: "#2563eb",
-    emoji: "🚀",
+    period: "April 2025 - October 2025",
     points: [
-      "Contributed to the enterprise SaaS platform InfinityOS by developing REST APIs using Node.js and Express.js.",
-      "Managed MongoDB databases with Mongoose and supported React.js frontend development.",
-      "Worked with an Agile team and used GitHub for version control and code reviews.",
+      "MERN stack development",
+      "REST API development using Node.js and Express.js",
+      "MongoDB and Mongoose",
+      "React frontend development",
+      "User profile management",
+      "Admin analytics dashboard",
+      "Authentication and API optimization",
+      "GitHub collaboration and Agile development",
     ],
   },
-];
-
-const certifications = [
-  {
-    title: "Meta Back-Developer",
-    subtitle: "Developer Specializations",
-    body: "Comprehensive back-end specialization covering modern web stacks.",
-    color: "#2563eb",
-  },
-  {
-    title: "IBM Full Stack Software Developer",
-    subtitle: "Professional Certificate",
-    body: "Full-stack development, DevOps practices, and cloud-ready application delivery.",
-    color: "#f59e0b",
-  },
-  {
-    title: "University of Moratuwa",
-    subtitle: "Front-End & Server-side Web",
-    body: "Front-end web development and server-side programming foundations.",
-    color: "#7c3aed",
-  },
-  {
-    title: "Developing AI Apps with Python",
-    subtitle: "Flask & APIs",
-    body: "Built AI-powered web services with Python, Flask, and RESTful APIs.",
-    color: "#db2777",
-  },
-  {
-    title: "Deploying MERN on Azure",
-    subtitle: "CICD Pipelines",
-    body: "End-to-end deployment of MERN apps with Azure CI/CD automation.",
-    color: "#0ea5e9",
-  },
-  {
-    title: "Meta Front-End Developer",
-    subtitle: "Specialization",
-    body: "Advanced front-end specialization covering responsive UI, React, and UX foundations.",
-    color: "#22c55e",
-  },
-];
-
-const roles = [
-  "Software Engineer",
-  "Backend Engineer",
-  "Frontend Engineer",
-  "Web Developer",
-  "System Administrator",
 ];
 
 const skillGroups = [
   {
-    title: "Languages",
-    icon: FaCode,
+    title: "Frontend",
     items: [
-      "JavaScript",
-      "Python",
-      "PHP",
-      "Java",
-      "C#",
-      "C++",
-      "C",
-      "SQL",
-      "HTML",
-      "CSS",
+      ["HTML5", FaReact],
+      ["CSS3", FaReact],
+      ["JavaScript", SiJavascript],
+      ["TypeScript", SiTypescript],
+      ["React.js", FaReact],
+      ["Next.js", SiNextdotjs],
+      ["Tailwind CSS", SiTailwindcss],
+      ["C#", FaJava],
+      ["C++", FaCodeFallback],
+      ["C", FaCodeFallback],
     ],
-    color: "#f59e0b",
   },
   {
-    title: "Frameworks & Tools",
-    icon: FaServer,
+    title: "Backend",
     items: [
-      "React",
-      "Node.js",
-      "Express",
-      "Django",
-      "Spring Boot",
-      "React Native",
-      "Docker",
-      ".NET",
-      "NextJs",
+      ["Node.js", FaNodeJs],
+      ["Express.js", SiExpress],
+      ["Java", FaJava],
+      ["Spring Boot", SiSpringboot],
+      ["Python", FaPython],
+      ["PHP", SiPhp],
+      ["REST APIs", FaServerFallback],
+      ["Django", FaPython],
+      ["ASP.NET", FaServerFallback],
     ],
-    color: "#2563eb",
   },
   {
     title: "Databases",
-    icon: FaDatabase,
-    items: ["MongoDB", "SQL", "Firebase", "Appwrite", "AWS", "Azure"],
-    color: "#7c3aed",
+    items: [
+      ["MongoDB", SiMongodb],
+      ["MySQL", SiMysql],
+      ["Microsoft SQL Server", FaDatabase],
+      ["Firebase", SiFirebase],
+      ["Appwrite", FaDatabase],
+    ],
   },
-];
-
-const skillLevels = [
-  { name: "Full-Stack Web Development", level: 88, color: "#2563eb" },
-  { name: "REST API Design", level: 82, color: "#f59e0b" },
-  { name: "Database Engineering", level: 78, color: "#7c3aed" },
-  { name: "Cloud & DevOps", level: 60, color: "#db2777" },
-];
-
-const stats = [
-  { label: "Projects", value: "25+", emoji: "🚀" },
-  { label: "Certifications", value: "20+", emoji: "🏅" },
-  { label: "Tech stack", value: "10+", emoji: "⚛️" },
-];
-
-const researchWorks = [
   {
-    title:
-      "A Transformer-Based Study of Named Entity Recognition in Sinhala Political Text",
-    date: "March 2026",
-    description:
-      "Evaluated transformer models (XLM-R, InfoXLM, SinBERT) to identify persons, organizations, and locations in Sinhala political text.",
-    authors: "D.D.K.I Udayanga, S.A.S. Kavindya, K.M.P.S. Gunasekara",
-    repo: "https://github.com/KasunUdayanga/NER-Sinhala-political-comment-identifier",
-    dataset:
-      "https://huggingface.co/datasets/kasunUdayanga/Sinhala_Annotation_Dataset",
+    title: "Cloud & DevOps",
+    items: [
+      ["Docker", FaDocker],
+      ["Kubernetes", SiKubernetes],
+      ["Microsoft Azure", FaAws],
+      ["Git", SiGit],
+      ["GitHub", FaGithub],
+      ["CI/CD", FaAws],
+      ["AWS", FaAws],
+    ],
+  },
+  {
+    title: "Other Tools",
+    items: [
+      ["Power BI", FaChartBar],
+      ["Microsoft Excel", FaAws],
+      ["VS Code", FaReact],
+      ["Postman", SiPostman],
+    ],
   },
 ];
 
-function getThemeForCurrentTime(date = new Date()) {
-  const hour = date.getHours();
-  return hour >= 6 && hour < 18 ? "light" : "dark";
+function FaServerFallback() {
+  return <FaNodeJs />;
 }
 
-function useScrollReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll(".reveal");
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("visible");
-            io.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.1 }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+function FaCodeFallback() {
+  return <FaJava />;
+}
+
+const projects = [
+  {
+    title: "InternHub",
+    category: "Full-stack platform",
+    description: "An internship management platform connecting students and internship opportunities.",
+    tech: ["React", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
+    github: "https://github.com/KasunUdayanga/InternHub",
+    live: "https://intern-hub-client.vercel.app/",
+  },
+  {
+    title: "TechHaven",
+    category: "E-commerce application",
+    description: "A full-stack technology e-commerce application.",
+    tech: ["MERN", "Payment integration", "Cloudflare Workers"],
+    github: "https://github.com/KasunUdayanga/techhaven",
+    live: "https://techhaventcommerce.udayangakasun696.workers.dev/",
+  },
+  {
+    title: "GreenStore",
+    category: "E-commerce application",
+    description: "An e-commerce application with product browsing and shopping functionality.",
+    tech: ["PHP", "MySQL", "Tailwind CSS"],
+    github: "https://github.com/KasunUdayanga/ecommerce-projectphp",
+    live: "http://greenstrore.free.je/user-site/",
+  },
+  {
+    title: "Sinhala Political Text NER",
+    category: "Research project",
+    description: "Named Entity Recognition research for Sinhala political text.",
+    tech: ["Python", "XLM-RoBERTa", "NLP", "Transformers"],
+    github: "https://github.com/KasunUdayanga/NER-Sinhala-political-comment-identifier",
+    dataset: "https://huggingface.co/datasets/kasunUdayanga/Sinhala_Annotation_Dataset",
+  },
+  {
+    title: "StudyChat",
+    category: "Mobile application",
+    description: "A mobile application for collaborative learning and communication.",
+    tech: ["React Native", "Expo", "Appwrite"],
+    github: "https://github.com/KasunUdayanga/studychat",
+  },
+  {
+    title: "Doctor Appointment System",
+    category: "Web application",
+    description: "A web-based doctor appointment management system.",
+    tech: ["PHP", "MySQL"],
+    github: "https://github.com/KasunUdayanga/doctorAppoimentSystem",
+  },
+  {
+    title: "Neon Sign Creator",
+    category: "E-commerce application",
+    description: "A custom neon-sign e-commerce platform for designing concepts, selecting specifications, submitting orders, and managing purchases.",
+    tech: ["React", "Node.js", "Express", "MongoDB"],
+    github: "https://github.com/KasunUdayanga/neon-store/tree/master",
+  },
+];
+
+const certifications = [
+  "Meta Back-End Developer",
+  "IBM Full Stack Software Developer",
+  "Meta Front-End Developer",
+  "University of Moratuwa Front-End Development",
+  "University of Moratuwa Server-Side Web Development",
+  "MERN Stack Development on Azure",
+  "AI Applications with Python",
+];
+
+function ProjectPreview({ title, index }) {
+  const labels = ["INTERNHUB", "TECHHAVEN", "GREENSTORE", "SINHALA NER", "STUDYCHAT", "APPOINTMENTS", "NEON STORE"];
+  return (
+    <div className={`project-preview preview-${index + 1}`}>
+      <div className="preview-browser">
+        <span /><span /><span />
+      </div>
+      <div className="preview-content">
+        <div className="preview-kicker">{labels[index]}</div>
+        <div className="preview-title">{title}</div>
+        <div className="preview-lines"><i /><i /><i /></div>
+        <div className="preview-button" />
+      </div>
+    </div>
+  );
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(() => getThemeForCurrentTime());
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [typedRole, setTypedRole] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  const [formStatus, setFormStatus] = useState("");
 
   useEffect(() => {
-    const applyTheme = () => {
-      setTheme(getThemeForCurrentTime());
+    const updateActiveSection = () => {
+      const headerHeight = document.querySelector(".header")?.getBoundingClientRect().height ?? 0;
+      const activationPoint = headerHeight + window.innerHeight * 0.3;
+      let currentSection = "home";
+
+      navItems.forEach(([, id]) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= activationPoint) {
+          currentSection = id;
+        }
+      });
+
+      setActiveSection(currentSection);
     };
 
-    applyTheme();
-    const timer = window.setInterval(applyTheme, 60 * 1000);
-
-    return () => window.clearInterval(timer);
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
-
-  useScrollReveal();
-
-  const handleContactSubmit = (event) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get("name")?.toString().trim();
-    const email = formData.get("email")?.toString().trim();
-    const subject = formData.get("subject")?.toString().trim();
-    const message = formData.get("message")?.toString().trim();
-
-    const mailSubject = subject || "Portfolio inquiry";
-    const bodyLines = [
-      name ? `Name: ${name}` : null,
-      email ? `Email: ${email}` : null,
-      "",
-      message || "",
-    ].filter(Boolean);
-
-    const mailto = `mailto:udayangakasun696@gmail.com?subject=${encodeURIComponent(
-      mailSubject
-    )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-
-    window.location.href = mailto;
-  };
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayedRole, setDisplayedRole] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentRole = roles[roleIndex];
-
-    const typingSpeed = isDeleting ? 60 : 100;
-
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        setDisplayedRole(currentRole.substring(0, displayedRole.length + 1));
-
-        if (displayedRole === currentRole) {
-          setTimeout(() => setIsDeleting(true), 1500);
+    const current = roles[roleIndex];
+    const timer = window.setTimeout(() => {
+      if (!deleting) {
+        setTypedRole(current.slice(0, typedRole.length + 1));
+        if (typedRole.length + 1 === current.length) {
+          window.setTimeout(() => setDeleting(true), 1200);
         }
       } else {
-        setDisplayedRole(currentRole.substring(0, displayedRole.length - 1));
-
-        if (displayedRole === "") {
-          setIsDeleting(false);
-          setRoleIndex((prev) => (prev + 1) % roles.length);
+        setTypedRole(current.slice(0, typedRole.length - 1));
+        if (typedRole.length === 1) {
+          setDeleting(false);
+          setRoleIndex((index) => (index + 1) % roles.length);
         }
       }
-    }, typingSpeed);
+    }, deleting ? 45 : 75);
+    return () => window.clearTimeout(timer);
+  }, [roleIndex, typedRole, deleting]);
 
-    return () => clearTimeout(timer);
-  }, [displayedRole, isDeleting, roleIndex]);
+  useEffect(() => {
+    document.querySelectorAll(".reveal").forEach((element) => {
+      if (!element.classList.contains("reveal-ready")) element.classList.add("reveal-ready");
+    });
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = data.get("name")?.toString().trim();
+    const email = data.get("email")?.toString().trim();
+    const subject = data.get("subject")?.toString().trim();
+    const message = data.get("message")?.toString().trim();
+    if (!name || !email || !subject || !message) {
+      setFormStatus("Please complete every field.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFormStatus("Please enter a valid email address.");
+      return;
+    }
+    setFormStatus("Opening your email application...");
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    window.location.href = `mailto:udayangakasun696@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
-    <div className="root">
-      {/* ─── HEADER ─── */}
+    <div className="portfolio">
       <header className="header">
         <div className="header-inner">
-          <a href="#home" className="logo">
-            <span className="logo-name">
-              KIU<span className="logo-dot">.</span>
-            </span>
+          <a className="brand" href="#home" aria-label="Kasun Udayanga home" onClick={closeMenu}>
+            <img src={logoImage} alt="" />
           </a>
-          <nav className="desktop-nav">
-            {[
-              "about",
-              "skills",
-              "projects",
-              "experience",
-              "research",
-              "contact",
-            ].map((n) => (
-              <a key={n} href={`#${n}`} className="nav-link">
-                {n.charAt(0).toUpperCase() + n.slice(1)}
+          <nav className={menuOpen ? "nav open" : "nav"} aria-label="Primary navigation">
+            {navItems.map(([label, id]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={activeSection === id ? "active" : ""}
+                onClick={() => {
+                  setActiveSection(id);
+                  closeMenu();
+                }}
+              >
+                {label}
               </a>
             ))}
           </nav>
-
-          <div className="header-end">
-            <a href="#contact" className="hire-btn">
-              Hire Me <FaArrowRight />
-            </a>
-          </div>
+          <a className="header-cv" href="/Kasun-Udayanga-CV.txt" download>
+            <FiDownload /> Download CV
+          </a>
+          <button
+            className="menu-button"
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <FiX /> : <FiMenu />}
+          </button>
         </div>
       </header>
 
       <main>
-        {/* ─── HERO ─── */}
         <section id="home" className="hero">
-          <div className="blob b1" />
-          <div className="blob b2" />
-          <div className="blob b3" />
-
-          <div className="hero-layout">
-            {/* Left */}
-            <div className="hero-text reveal">
-              <div className="avail-badge">
-                <span className="a-dot" />
-                Available
-              </div>
-
-              <h1 className="h-title">
-                Hi, I'm <span className="h-name">Kasun</span>
-                <br />
-                <span className="h-role">
-                  <span className="h-squiggle">{displayedRole}</span>
-                  <span className="typing-cursor">|</span>
-                </span>
-              </h1>
-
-              <p className="h-body">
-                BICT (Hons) graduate focused on building modern
-                <strong> full-stack web applications</strong> with reliable
-                APIs, responsive interfaces, and scalable databases. I enjoy
-                turning complex problems into fast, maintainable products.
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="container hero-layout">
+            <div className="hero-copy reveal">
+              <div className="status"><span /> Available for opportunities</div>
+              <p className="hero-name">Kasun Udayanga</p>
+              <h1><span>{typedRole}</span><b aria-hidden="true">|</b></h1>
+              <p className="hero-intro">
+                I'm a BICT (Hons) graduate from the University of Jaffna, passionate about
+                building reliable software applications, modern web experiences, and practical technology solutions.
               </p>
-
-              <div className="h-cta">
-                <a href="#projects" className="btn-primary">
-                  View My Work <FaArrowRight />
-                </a>
-                <a href="#contact" className="btn-secondary">
-                  Get In Touch
-                </a>
+              <div className="hero-actions">
+                <a className="button primary" href="#projects">View Projects <FaArrowRight /></a>
+                <a className="button secondary" href="/Kasun-Udayanga-CV.txt" download><FiDownload /> Download CV</a>
+                <a className="button secondary" href="#contact">Get in touch</a>
+              </div>
+              <div className="social-links" aria-label="Social links">
+                <a href="https://github.com/KasunUdayanga" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
+                <a href="https://www.linkedin.com/in/kasunimashaudayanga/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+                <a href="mailto:udayangakasun696@gmail.com" aria-label="Email"><FaEnvelope /></a>
+                <a href="https://wa.me/94765855386" target="_blank" rel="noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
               </div>
             </div>
-
-            {/* Right */}
-            <div className="hero-visual reveal">
-              <div className="hero-card hero-card-profile">
-                <div className="hc-shine" />
-                <img
-                  src={heroImage}
-                  alt="Kasun Udayanga"
-                  className="hero-img hero-img-profile"
-                />
-                <div className="hero-caption">
-                  <h3>Kasun Udayanga</h3>
-                  <p>BICT (Hons) Graduate • Software Developer</p>
-                </div>
-              </div>
-              <div className="hero-minis">
-                <div className="mini">
-                  <span className="mini-label">Experience</span>
-                  <span className="mini-val">3+ Years</span>
-                  <span className="mini-sub">Academic + projects</span>
-                </div>
-                <div className="mini">
-                  <span className="mini-label">Focus</span>
-                  <span className="mini-val">Full-Stack</span>
-                  <span className="mini-sub">Web, APIs & cloud</span>
+            <div className="hero-portrait reveal">
+              <div className="portrait-frame">
+                <img src={heroImage} alt="Kasun Udayanga" />
+                <div className="portrait-caption">
+                  <span>Based in Sri Lanka</span>
+                  <strong>Software Engineer</strong>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <div className="container">
-          <div className="h-stats reveal">
-            {stats.map((s) => (
-              <div key={s.label} className="h-stat">
-                <span className="hs-emoji">{s.emoji}</span>
-                <strong>{s.value}</strong>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── ABOUT ─── */}
         <section id="about" className="section">
           <div className="container">
-            <div className="about-layout">
-              <div className="about-left reveal">
-                <span className="eyebrow">About Me</span>
-                <h2 className="sec-title">
-                  Building systems
-                  <br />
-                  that <em>just work</em>
-                </h2>
-                <p className="sec-body">
-                  I'm a motivated BICT (Hons) graduate at the University of
-                  Jaffna with a GPA of 3.21/4.0. My focus is full-stack
-                  development, cloud computing, and building high-quality
-                  RESTful APIs with responsive user interfaces. I also have
-                  internship experience as a Full-Stack Developer at Infinity
-                  AI.
-                </p>
-                <div className="about-cards">
-                  <div className="a-card">
-                    <h4>Skills & Interests</h4>
-                    <p>
-                      API design, auth flows, microservices, cloud deployment,
-                      DevOps automation.
-                    </p>
-                  </div>
-                  <div className="a-card">
-                    <h4>Career Objective</h4>
-                    <p>
-                      Join an ambitious team, contribute to production systems,
-                      and grow every day.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="about-right reveal">
-                <div className="brings-card">
-                  <h3> What I Bring</h3>
-                  <ul className="brings-list">
-                    <li>
-                      <span
-                        className="bl-dot"
-                        style={{ background: "#0d9488" }}
-                      />
-                      Fullstack-first mindset with clean, documented APIs.
-                    </li>
-                    <li>
-                      <span
-                        className="bl-dot"
-                        style={{ background: "#f97316" }}
-                      />
-                      Experience collaborating with UI teams and product owners.
-                    </li>
-                    <li>
-                      <span
-                        className="bl-dot"
-                        style={{ background: "#8b5cf6" }}
-                      />
-                      Passion for learning cloud-native and DevOps practices.
-                    </li>
-                  </ul>
-                </div>
-                <div className="facts-card">
-                  <h3> Quick Facts</h3>
-                  <div className="facts-grid">
-                    {[
-                      ["Location", "Karandeniya  🇱🇰"],
-                      ["Focus", "Full-stack "],
-                      ["Education", "BICT (Hons) "],
-                      ["GPA", "3.21 / 4.0"],
-                    ].map(([l, v]) => (
-                      <div key={l} className="fact-row">
-                        <span className="fact-label">{l}</span>
-                        <span className="fact-val">{v}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+            <div className="section-heading reveal">
+              <span>01 / About</span>
+              <h2>Engineer, problem solver, lifelong learner.</h2>
+            </div>
+            <div className="about-layout reveal">
+              <p>
+                I am a BICT (Hons) graduate from the University of Jaffna with a Second Lower degree
+                classification. My experience spans full-stack web development, production application
+                support, databases, and modern software delivery.
+              </p>
+              <div className="about-facts">
+                <div><span>Location</span><strong>Karandeniya, Sri Lanka</strong></div>
+                <div><span>Current role</span><strong>IT Application Support Assistant</strong></div>
+                <div><span>Previous role</span><strong>Full-Stack Developer Intern</strong></div>
+                <div><span>Core interests</span><strong>Backend, databases, cloud, DevOps</strong></div>
+                <div><span>GPA</span><strong>3.21 / 4.0</strong></div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ─── SKILLS ─── */}
-        <section id="skills" className="section section-alt">
+        <section id="experience" className="section section-tinted">
           <div className="container">
-            <div className="sec-head reveal">
-              <span className="eyebrow">Skills</span>
-              <h2 className="sec-title">Technical Toolkit</h2>
-              <p className="sec-sub">
-                Languages, frameworks, and tools I use to craft full-stack web
-                products.
-              </p>
+            <div className="section-heading reveal">
+              <span>02 / Experience</span>
+              <h2>Professional experience</h2>
             </div>
-
-            <div className="skills-grid">
-              {skillGroups.map((g, i) => {
-                const Icon = g.icon;
-                return (
-                  <div
-                    key={g.title}
-                    className="skill-card reveal"
-                    style={{ "--c": g.color, animationDelay: `${i * 0.1}s` }}
-                  >
-                    <div className="sc-header">
-                      <span className="sc-icon">
-                        <Icon />
-                      </span>
-                      <h3>{g.title}</h3>
-                    </div>
-                    <ul className="sc-list">
-                      {g.items.map((item) => (
-                        <li key={item}>
-                          <span className="sc-dot" />
-                          {item}
-                        </li>
-                      ))}
+            <div className="timeline">
+              {experiences.map((experience) => (
+                <article className="timeline-item reveal" key={experience.role}>
+                  <div className="timeline-marker" />
+                  <div className="timeline-period">{experience.period}</div>
+                  <div className="timeline-card">
+                    <h3>{experience.role}</h3>
+                    <p className="company">{experience.company}</p>
+                    <ul>
+                      {experience.points.map((point) => <li key={point}>{point}</li>)}
                     </ul>
                   </div>
-                );
-              })}
+                </article>
+              ))}
             </div>
+          </div>
+        </section>
 
-            <div className="strengths reveal">
-              <h3>⚡ Core Strengths</h3>
-              <div className="strength-grid">
-                {skillLevels.map((sk) => (
-                  <div key={sk.name} className="strength-row">
-                    <div className="sr-top">
-                      <span>{sk.name}</span>
-                      <span style={{ color: sk.color, fontWeight: 700 }}>
-                        {sk.level}%
-                      </span>
+        <section id="skills" className="section">
+          <div className="container">
+            <div className="section-heading reveal">
+              <span>03 / Skills</span>
+              <h2>Technology stack</h2>
+            </div>
+            <div className="skills-grid">
+              {skillGroups.map((group) => (
+                <article className="skill-group reveal" key={group.title}>
+                  <h3>{group.title}</h3>
+                  <div className="skill-list">
+                    {group.items.map(([name, Icon]) => (
+                      <span key={name}>{createElement(Icon)} {name}</span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="section section-tinted">
+          <div className="container">
+            <div className="section-heading heading-row reveal">
+              <div>
+                <span>04 / Projects</span>
+                <h2>Selected work</h2>
+              </div>
+              <a className="text-link" href="https://github.com/KasunUdayanga?tab=repositories" target="_blank" rel="noreferrer">
+                View GitHub <FaExternalLinkAlt />
+              </a>
+            </div>
+            <div className="projects-grid">
+              {projects.map((project, index) => (
+                <article className="project-card reveal" key={project.title}>
+                  <ProjectPreview title={project.title} index={index} />
+                  <div className="project-info">
+                    <span className="project-category">{project.category}</span>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    <div className="tags">
+                      {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
                     </div>
-                    <div className="sr-track">
-                      <div
-                        className="sr-fill"
-                        style={{ "--w": `${sk.level}%`, "--c": sk.color }}
-                      />
+                    <div className="project-links">
+                      {project.github && <a href={project.github} target="_blank" rel="noreferrer"><FaGithub /> Code</a>}
+                      {project.live && <a href={project.live} target="_blank" rel="noreferrer"><FaExternalLinkAlt /> Live</a>}
+                      {project.dataset && <a href={project.dataset} target="_blank" rel="noreferrer"><SiHuggingface /> Dataset</a>}
                     </div>
                   </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="education" className="section">
+          <div className="container education-layout">
+            <div className="section-heading reveal">
+              <span>05 / Education</span>
+              <h2>Academic foundation</h2>
+            </div>
+            <article className="education-card reveal">
+              <div className="education-card-mark">
+                <span className="education-year">University of Jaffna</span>
+                <img
+                  className="education-logo"
+                  src="/university-of-jaffna-logo.png"
+                  alt="University of Jaffna crest"
+                  width="300"
+                  height="300"
+                />
+              </div>
+              <h3>Bachelor of Information and Communication Technology (Honours)</h3>
+              <p>Second Lower</p>
+            </article>
+            <div className="certifications reveal">
+              <h3>Professional certifications</h3>
+              <div className="cert-list">
+                {certifications.map((certification) => (
+                  <a href="https://www.credly.com/users/kasun-udayanga.822e289c" target="_blank" rel="noreferrer" key={certification}>
+                    {certification} <FaExternalLinkAlt />
+                  </a>
                 ))}
               </div>
+              <a className="text-link credly-link" href="https://www.credly.com/users/kasun-udayanga.822e289c" target="_blank" rel="noreferrer">
+                View Credly profile <FaExternalLinkAlt />
+              </a>
             </div>
           </div>
         </section>
 
-        {/* ─── PROJECTS ─── */}
-        <section id="projects" className="section">
+        <section id="research" className="section section-tinted">
           <div className="container">
-            <div className="sec-head-row reveal">
+            <div className="section-heading reveal">
+              <span>06 / Research</span>
+              <h2>Named Entity Recognition in Sinhala political text</h2>
+            </div>
+            <article className="research-card reveal">
               <div>
-                <span className="eyebrow">Projects</span>
-                <h2 className="sec-title">Selected Work</h2>
-                <p className="sec-sub">
-                  Full-stack builds that highlight my technical range.
+                <span className="research-label">Research title</span>
+                <h3>A Transformer-Based Study of Named Entity Recognition in Sinhala Political Text</h3>
+              </div>
+              <div className="research-details">
+                <p>
+                  Research focused on Sinhala NLP, Named Entity Recognition, XLM-RoBERTa,
+                  transformer-based models, and dataset annotation and preparation.
                 </p>
-              </div>
-              <a
-                href="https://github.com/KasunUdayanga?tab=repositories"
-                className="gh-link"
-              >
-                <FaGithub /> View All <FaExternalLinkAlt className="xs" />
-              </a>
-            </div>
-
-            <div className="proj-grid">
-              {projects.map((p, i) => (
-                <article
-                  key={p.title}
-                  className="proj-card reveal"
-                  style={{ "--pc": p.color, animationDelay: `${i * 0.08}s` }}
-                >
-                  <div className="pc-top">
-                    <span className="pc-emoji">{p.emoji}</span>
-                    <span className="pc-tag">{p.tag}</span>
-                  </div>
-                  <h3 className="pc-title">{p.title}</h3>
-                  <p className="pc-desc">{p.description}</p>
-                  <div className="pc-techs">
-                    {p.tech.map((t) => (
-                      <span key={t} className="pc-tech">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="pc-footer">
-                    <a href={p.github} className="pf-link">
-                      <FaGithub /> Code
-                    </a>
-                    {p.live && (
-                      <a
-                        href={p.live}
-                        className="pf-link"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <FaExternalLinkAlt /> Live
-                      </a>
-                    )}
-                  </div>
-                  <div className="pc-accent-bar" />
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ─── EXPERIENCE (TIMELINE) ─── */}
-        <section id="experience" className="section section-alt">
-          <div className="container">
-            <div className="sec-head reveal">
-              <span className="eyebrow">Experience</span>
-              <h2 className="sec-title">Where I've Worked</h2>
-              <p className="sec-sub">
-                Real-world roles where I've shipped production code, supported
-                enterprise systems, and grown as an engineer.
-              </p>
-            </div>
-
-            <div className="timeline">
-              {experiences.map((exp, i) => (
-                <div
-                  key={exp.role + exp.company}
-                  className="tl-item reveal"
-                  style={{
-                    "--tc": exp.color,
-                    animationDelay: `${i * 0.1}s`,
-                  }}
-                >
-                  {/* Left column — period */}
-                  <div className="tl-period">
-                    <span className="tl-date">{exp.period}</span>
-                    <span className="tl-type">{exp.type}</span>
-                  </div>
-
-                  {/* Center column — dot + line */}
-                  <div className="tl-axis">
-                    <span className="tl-dot">
-                      <span className="tl-dot-inner" />
-                    </span>
-                    <span className="tl-line" />
-                  </div>
-
-                  {/* Right column — content card */}
-                  <div className="tl-card">
-                    <div className="tl-card-top">
-                      <span className="tl-emoji">{exp.emoji}</span>
-                      <div>
-                        <h3 className="tl-role">{exp.role}</h3>
-                        <p className="tl-company">
-                          {exp.company} · {exp.location}
-                        </p>
-                      </div>
-                    </div>
-                    <ul className="tl-points">
-                      {exp.points.map((p) => (
-                        <li key={p}>
-                          <span className="tl-bullet" />
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ─── CERTIFICATIONS ─── */}
-        <section className="section">
-          <div className="container">
-            <div className="sec-head reveal">
-              <span className="eyebrow">Certifications</span>
-              <h2 className="sec-title">Credentials & Training</h2>
-              <p className="sec-sub">
-                Continuous learning through recognized professional programs.
-              </p>
-              <br />
-              <a
-                href="https://www.credly.com/users/kasun-udayanga.822e289c"
-                className="gh-link"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View Credly Profile <FaExternalLinkAlt className="xs" />
-              </a>
-            </div>
-
-            <div className="cert-grid">
-              {certifications.map((c, i) => (
-                <div
-                  key={c.title}
-                  className="cert-card reveal"
-                  style={{ "--cc": c.color, animationDelay: `${i * 0.1}s` }}
-                >
-                  <div className="cc-badge">
-                    <FaCertificate /> Certified
-                  </div>
-                  <h3>{c.title}</h3>
-                  <p className="cc-sub">{c.subtitle}</p>
-                  <p className="cc-body">{c.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ─── RESEARCH ─── */}
-        <section id="research" className="section section-alt">
-          <div className="container">
-            <div className="sec-head reveal">
-              <span className="eyebrow">Research</span>
-              <h2 className="sec-title">Research Highlights</h2>
-              <p className="sec-sub">
-                Publications and datasets focused on Sinhala NLP and transformer
-                evaluation.
-              </p>
-            </div>
-
-            <div className="research-grid">
-              {researchWorks.map((r, i) => (
-                <article
-                  key={r.title}
-                  className="research-card reveal"
-                  style={{ animationDelay: `${i * 0.1}s` }}
-                >
-                  <div className="research-top">
-                    <h3>{r.title}</h3>
-                    <span>{r.date}</span>
-                  </div>
-                  <p className="research-body">{r.description}</p>
-                  <p className="research-authors">{r.authors}</p>
-                  <div className="research-links">
-                    <a
-                      href={r.repo}
-                      className="gh-link"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <FaGithub /> Repository
-                    </a>
-                    <a
-                      href={r.dataset}
-                      className="gh-link"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <FaExternalLinkAlt className="xs" /> Dataset
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ─── CONTACT ─── */}
-        <section id="contact" className="section">
-          <div className="container">
-            <div className="contact-layout">
-              <div className="contact-left reveal">
-                <span className="eyebrow">Contact</span>
-                <h2 className="sec-title">
-                  Let's build something
-                  <br />
-                  <em>amazing</em>
-                </h2>
-                <p className="sec-sub">
-                  Have a job opportunity or full-stack challenge? My inbox is
-                  always open.
+                <p className="research-authors">
+                  D.D.K.I Udayanga, S.A.S. Kavindya, K.M.P.S. Gunasekara
                 </p>
-
-                <div className="contact-items">
-                  {[
-                    {
-                      Icon: FaEnvelope,
-                      label: "Email",
-                      val: "udayangakasun696@gmail.com",
-                      href: "mailto:udayangakasun696@gmail.com",
-                      c: "#f97316",
-                    },
-                    {
-                      Icon: FaPhoneAlt,
-                      label: "Phone",
-                      val: "+94 76 585 5386",
-                      href: "tel:+94765855386",
-                      c: "#0d9488",
-                    },
-                    {
-                      Icon: FaLinkedin,
-                      label: "LinkedIn",
-                      val: "kasun Imasha Udayanga",
-                      href: "https://www.linkedin.com/in/kasunimashaudayanga/",
-                      c: "#0077b5",
-                    },
-                    {
-                      Icon: FaGithub,
-                      label: "GitHub",
-                      val: "Kasun Udayanga",
-                      href: "https://github.com/KasunUdayanga",
-                      c: "#6b7280",
-                    },
-                  ].map(({ label, val, href, c }) => (
-                    <a key={label} href={href} className="ci-item">
-                      <span
-                        className="ci-icon"
-                        style={{ background: c + "15", color: c }}
-                      >
-                        {label === "Email" && <FaEnvelope />}
-                        {label === "Phone" && <FaPhoneAlt />}
-                        {label === "LinkedIn" && <FaLinkedin />}
-                        {label === "GitHub" && <FaGithub />}
-                      </span>
-                      <div>
-                        <span className="ci-label">{label}</span>
-                        <span className="ci-val">{val}</span>
-                      </div>
-                    </a>
-                  ))}
+                <div className="research-tags">
+                  {["Sinhala NLP", "Named Entity Recognition", "XLM-RoBERTa", "Transformers"].map((tag) => <span key={tag}>{tag}</span>)}
+                </div>
+                <div className="project-links">
+                  <a href="https://github.com/KasunUdayanga/NER-Sinhala-political-comment-identifier" target="_blank" rel="noreferrer"><FaGithub /> Repository</a>
+                  <a href="https://huggingface.co/datasets/kasunUdayanga/Sinhala_Annotation_Dataset" target="_blank" rel="noreferrer"><SiHuggingface /> Dataset</a>
                 </div>
               </div>
-
-              <div className="contact-right reveal">
-                <form className="c-form" onSubmit={handleContactSubmit}>
-                  <h3>✉️ Drop a Message</h3>
-                  <div className="cf-2col">
-                    <div className="cf-group">
-                      <label>Full Name</label>
-                      <input type="text" name="name" placeholder="Your name" />
-                    </div>
-                    <div className="cf-group">
-                      <label>Email</label>
-                      <input
-                        type="email"
-                        name="email"
-                        placeholder="your@email.com"
-                      />
-                    </div>
-                  </div>
-                  <div className="cf-group">
-                    <label>Subject</label>
-                    <input
-                      type="text"
-                      name="subject"
-                      placeholder="Job or Project Idea"
-                    />
-                  </div>
-                  <div className="cf-group">
-                    <label>Message</label>
-                    <textarea
-                      rows="4"
-                      name="message"
-                      placeholder="Tell me about..."
-                    />
-                  </div>
-                  <button type="submit" className="cf-btn">
-                    Send Message <FaArrowRight />
-                  </button>
-                </form>
-              </div>
-            </div>
+            </article>
           </div>
         </section>
 
-        {/* ─── CTA ─── */}
-        <section className="cta-wrap">
-          <div className="container">
-            <div className="cta-box reveal">
-              <div className="cta-blob" />
-              <span className="eyebrow" style={{ color: "#0d9488" }}>
-                Let's Work Together
-              </span>
-              <h2 className="cta-title">
-                Ready to bring your
-                <br />
-                mind ideas to life?
-              </h2>
-              <p className="cta-body">
-                Actively seeking Job opportunities to contribute, learn, and
-                grow alongside an ambitious team.
-              </p>
-              <div className="cta-actions">
-                <a href="#contact" className="btn-primary">
-                  Schedule a Call <FaArrowRight />
-                </a>
-                <a href="#projects" className="btn-secondary">
-                  View Projects
-                </a>
-              </div>
-              <div className="cta-chips">
-                <span>
-                  <FaUserCheck /> Open to roles
-                </span>
-                <span>
-                  <FaChartLine /> Full-stack focus
-                </span>
-                <span>
-                  <FaCloud /> Remote-friendly
-                </span>
+        <section id="contact" className="section contact-section">
+          <div className="container contact-layout">
+            <div className="contact-copy reveal">
+              <span>07 / Contact</span>
+              <h2>Let’s work together.</h2>
+              <p>Have an opportunity or project in mind? Send a message or reach out directly.</p>
+              <div className="contact-links">
+                <a href="mailto:udayangakasun696@gmail.com"><FaEnvelope /> udayangakasun696@gmail.com</a>
+                <a href="tel:+94765855386"><FaPhoneAlt /> +94 76 585 5386</a>
+                <a href="https://wa.me/94765855386" target="_blank" rel="noreferrer"><FaWhatsapp /> WhatsApp</a>
+                <a href="https://github.com/KasunUdayanga" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a>
               </div>
             </div>
+            <form className="contact-form reveal" onSubmit={handleSubmit} noValidate>
+              <div className="form-row">
+                <label>Name<input name="name" type="text" autoComplete="name" /></label>
+                <label>Email<input name="email" type="email" autoComplete="email" /></label>
+              </div>
+              <label>Subject<input name="subject" type="text" /></label>
+              <label>Message<textarea name="message" rows="5" /></label>
+              {formStatus && <p className="form-status" role="status">{formStatus}</p>}
+              <button className="button primary" type="submit">Send message <FaArrowRight /></button>
+            </form>
           </div>
         </section>
       </main>
 
-      {/* ─── FOOTER ─── */}
       <footer className="footer">
-        <div className="footer-inner">
-          <p>© 2026 Kasun Udayanga </p>
-          <div className="footer-socials">
-            <a href="https://github.com/KasunUdayanga">
-              <FaGithub />
-            </a>
-            <a href="https://www.linkedin.com/in/kasunimashaudayanga/">
-              <FaLinkedin />
-            </a>
-            <a href="mailto:udayangakasun696@gmail.com">
-              <FaEnvelope />
-            </a>
+        <div className="container footer-inner">
+          <a className="brand" href="#home" aria-label="Back to top"><img src={logoImage} alt="" /></a>
+          <p>© {new Date().getFullYear()} Kasun Udayanga</p>
+          <div>
+            <a href="https://github.com/KasunUdayanga" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
+            <a href="https://www.linkedin.com/in/kasunimashaudayanga/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+            <a href="mailto:udayangakasun696@gmail.com" aria-label="Email"><FaEnvelope /></a>
+            <a href="https://wa.me/94765855386" target="_blank" rel="noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
           </div>
         </div>
       </footer>
       <a
-        href="https://wa.me/94765855386"
         className="whatsapp-float"
+        href="https://wa.me/94765855386"
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
