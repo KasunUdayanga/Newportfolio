@@ -172,6 +172,11 @@ img { display: block; max-width: 100%; }
   line-height: 1.02;
   letter-spacing: -0.055em;
 }
+.hero h1, .section-heading h2, .contact-copy h2 {
+  -webkit-text-stroke: 0.55px rgba(96, 165, 250, 0.72);
+  paint-order: stroke fill;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.42), 0 0 18px rgba(59, 130, 246, 0.16);
+}
 .hero h1 span { color: var(--text); }
 .hero h1 b { color: var(--accent); font-weight: 300; animation: blink 900ms step-end infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -509,6 +514,19 @@ img { display: block; max-width: 100%; }
 
 .reveal-ready { opacity: 0; transform: translateY(22px); transition: opacity 600ms ease, transform 600ms cubic-bezier(.2,.75,.25,1); }
 .reveal-ready.visible { opacity: 1; transform: none; }
+.reveal-ready.visible :is(h1, h2) {
+  animation: title-bloom 760ms cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes title-bloom {
+  from {
+    opacity: .35;
+    filter: brightness(.55);
+  }
+  to {
+    opacity: .94;
+    filter: brightness(.94);
+  }
+}
 
 @media (max-width: 980px) {
   .header-inner { gap: 16px; }
