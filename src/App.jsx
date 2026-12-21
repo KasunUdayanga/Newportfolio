@@ -361,7 +361,7 @@ export default function App() {
               </a>
             ))}
           </nav>
-          <a className="header-cv" href="/Kasun-Udayanga-CV.txt" download>
+          <a className="header-cv" href="/D D KASUN IMASHA UDAYANGA.pdf" download>
             <FiDownload /> Download CV
           </a>
           <button
@@ -399,7 +399,7 @@ export default function App() {
               </p>
               <div className="hero-actions">
                 <a className="button primary" href="#projects">View Projects <FaArrowRight /></a>
-                <a className="button secondary" href="/Kasun-Udayanga-CV.txt" download><FiDownload /> Download CV</a>
+                <a className="button secondary" href="/D D KASUN IMASHA UDAYANGA.pdf" download><FiDownload /> Download CV</a>
                 <a className="button secondary" href="#contact">Get in touch</a>
               </div>
               <div className="social-links" aria-label="Social links">

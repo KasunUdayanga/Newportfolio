@@ -557,9 +557,9 @@ img { display: block; max-width: 100%; }
 }
 .about-layout > p { margin: 0; color: var(--text); font-size: clamp(20px, 2.5vw, 28px); line-height: 1.6; letter-spacing: -0.025em; }
 .about-facts { border-top: 1px solid var(--border); }
-.about-facts div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.about-facts div { display: grid; grid-template-columns: minmax(120px, .44fr) minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
 .about-facts span { color: var(--code-accent); font: 11px "Cascadia Code", Consolas, monospace; letter-spacing: .025em; }
-.about-facts strong { font-size: 14px; }
+.about-facts strong { min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
 
 .timeline { position: relative; }
 .timeline-item {
@@ -923,7 +923,6 @@ img { display: block; max-width: 100%; }
   .heading-row { align-items: flex-start; flex-direction: column; gap: 18px; }
   .about-layout { gap: 30px; }
   .about-layout > p { font-size: 19px; }
-  .about-facts div { grid-template-columns: 100px 1fr; }
   .timeline-card { padding: 20px; }
   .timeline-card ul { grid-template-columns: 1fr; }
   .skill-group { padding: 20px; min-height: auto; }
@@ -956,7 +955,6 @@ img { display: block; max-width: 100%; }
   .hero-name { font-size: 18px; }
   .hero-intro { font-size: 15px; }
   .timeline-card h3, .project-info h3 { font-size: 21px; overflow-wrap: anywhere; }
-  .about-facts div { grid-template-columns: 88px 1fr; gap: 10px; }
   .about-facts strong { font-size: 13px; }
   .research-card { padding: 20px; }
 }
