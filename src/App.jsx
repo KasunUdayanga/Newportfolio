@@ -32,7 +32,7 @@ import {
   SiGit,
   SiHuggingface,
 } from "react-icons/si";
-import { FiMenu, FiX, FiDownload } from "react-icons/fi";
+import { FiMenu, FiX, FiDownload, FiSun, FiMoon } from "react-icons/fi";
 import heroImage from "./assets/_RV06398 - Edited.jpg";
 import logoImage from "./assets/Black White Minimalist Elegant Monogram Initial Logo.svg";
 import "./App.css";
@@ -241,12 +241,20 @@ function ProjectPreview({ title, index }) {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState(() => (
+    window.localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"
+  ));
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [roleIndex, setRoleIndex] = useState(0);
   const [typedRole, setTypedRole] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [formStatus, setFormStatus] = useState("");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -357,6 +365,15 @@ export default function App() {
             <FiDownload /> Download CV
           </a>
           <button
+            className="theme-toggle"
+            type="button"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            onClick={() => setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"))}
+          >
+            {theme === "dark" ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
+          </button>
+          <button
             className="menu-button"
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -393,6 +410,11 @@ export default function App() {
               </div>
             </div>
             <div className="hero-portrait reveal">
+              <div className="portrait-code-panel" aria-hidden="true">
+                <div className="portrait-code-top"><span /><span /><span /><code>profile.jsx</code></div>
+                <pre><span>const</span> engineer = {"{"}{"\n"}  focus: <b>"software"</b>,{"\n"}  mindset: <b>"build"</b>{"\n"}{"}"};</pre>
+              </div>
+              <span className="portrait-code-tag" aria-hidden="true">&lt; build /&gt;</span>
               <div className="portrait-frame">
                 <img src={heroImage} alt="Kasun Udayanga" />
                 <div className="portrait-caption">
@@ -405,6 +427,10 @@ export default function App() {
         </section>
 
         <section id="about" className="section">
+          <span className="section-code-tag" aria-hidden="true">
+            <span className="section-code-file"><span className="code-window-dots"><i /><i /><i /></span>profile.json</span>
+            <code><i>const</i> profile = "BICT";</code>
+          </span>
           <div className="container">
             <div className="section-heading reveal">
               <span>01 / About</span>
@@ -428,6 +454,10 @@ export default function App() {
         </section>
 
         <section id="experience" className="section section-tinted">
+          <span className="section-code-tag" aria-hidden="true">
+            <span className="section-code-file"><span className="code-window-dots"><i /><i /><i /></span>experience.ts</span>
+            <code><i>role</i>: "Application Support"</code>
+          </span>
           <div className="container">
             <div className="section-heading reveal">
               <span>02 / Experience</span>
@@ -452,6 +482,10 @@ export default function App() {
         </section>
 
         <section id="skills" className="section">
+          <span className="section-code-tag" aria-hidden="true">
+            <span className="section-code-file"><span className="code-window-dots"><i /><i /><i /></span>stack.config</span>
+            <code><i>stack</i>: React + Node.js</code>
+          </span>
           <div className="container">
             <div className="section-heading reveal">
               <span>03 / Skills</span>
@@ -473,6 +507,10 @@ export default function App() {
         </section>
 
         <section id="projects" className="section section-tinted">
+          <span className="section-code-tag" aria-hidden="true">
+            <span className="section-code-file"><span className="code-window-dots"><i /><i /><i /></span>projects.json</span>
+            <code><i>open</i>( "selected work" )</code>
+          </span>
           <div className="container">
             <div className="section-heading heading-row reveal">
               <div>
@@ -507,6 +545,10 @@ export default function App() {
         </section>
 
         <section id="education" className="section">
+          <span className="section-code-tag" aria-hidden="true">
+            <span className="section-code-file"><span className="code-window-dots"><i /><i /><i /></span>education.md</span>
+            <code><i>degree</i>: BICT (Hons)</code>
+          </span>
           <div className="container education-layout">
             <div className="section-heading reveal">
               <span>05 / Education</span>
@@ -543,6 +585,10 @@ export default function App() {
         </section>
 
         <section id="research" className="section section-tinted">
+          <span className="section-code-tag" aria-hidden="true">
+            <span className="section-code-file"><span className="code-window-dots"><i /><i /><i /></span>research.ipynb</span>
+            <code><i>model</i>: XLM-RoBERTa</code>
+          </span>
           <div className="container">
             <div className="section-heading reveal">
               <span>06 / Research</span>
@@ -574,6 +620,10 @@ export default function App() {
         </section>
 
         <section id="contact" className="section contact-section">
+          <span className="section-code-tag" aria-hidden="true">
+            <span className="section-code-file"><span className="code-window-dots"><i /><i /><i /></span>contact.sh</span>
+            <code><i>echo</i> "Let's connect"</code>
+          </span>
           <div className="container contact-layout">
             <div className="contact-copy reveal">
               <span>07 / Contact</span>
