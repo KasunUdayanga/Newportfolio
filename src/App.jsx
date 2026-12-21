@@ -33,7 +33,7 @@ import {
   SiHuggingface,
 } from "react-icons/si";
 import { FiMenu, FiX, FiDownload, FiSun, FiMoon } from "react-icons/fi";
-import heroImage from "./assets/_RV06398 - Edited.jpg";
+import heroImage from "./assets/_RV063981 - Edited.jpg";
 import logoImage from "./assets/Black White Minimalist Elegant Monogram Initial Logo.svg";
 import "./App.css";
 
